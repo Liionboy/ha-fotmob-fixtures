@@ -3,10 +3,12 @@
         "step": {
             "user": {
                 "title": "Configure FotMob Team",
-                "description": "Enter the FotMob Team ID and an optional name for the sensor.",
+                "description": "Enter the FotMob Team ID (the number in a team page URL) and an optional name for the sensors.",
                 "data": {
                     "team_id": "Team ID",
-                    "name": "Friendly Name (Optional)"
+                    "name": "Friendly Name (Optional)",
+                    "update_interval": "Update interval (minutes)",
+                    "use_web_fallback": "Use team page fallback when the FotMob API refuses the request"
                 }
             }
         },
@@ -16,7 +18,18 @@
             "unknown": "Unexpected error"
         },
         "abort": {
-            "already_configured": "Device is already configured"
+            "already_configured": "This team is already configured"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "FotMob Fixtures options",
+                "data": {
+                    "update_interval": "Update interval (minutes)",
+                    "use_web_fallback": "Use team page fallback when the FotMob API refuses the request"
+                }
+            }
         }
     }
 }

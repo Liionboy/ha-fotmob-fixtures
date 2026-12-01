@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.0] - 2026-12-01
+
+### Fixed
+
+- **HTTP 401 from the FotMob API**: since late November 2026 every `/api/data/*` call answers `401` with `x-mas-rejected: missing`, because FotMob added a signed `x-mas` header that only their obfuscated client code can produce. The integration now falls back to the team page HTML, where the identical payload is embedded in `<script id="__NEXT_DATA__">` under `props.pageProps.fallback["team-<id>"]`. The team slug is learned from the page redirect and cached, so later polls skip it.
+- **Config flow validation**: no longer blocked by the 401 API — a new team is validated against its team page and its name is read from the embedded payload.
+
+### Added
+
+- **Options flow**: update interval (1–1440 minutes, default 5) and a switch for the team page fallback (`use_web_fallback`, default on).
+- **Duplicate protection**: a team can only be configured once (unique ID).
+- `tools/test_fotmob_api.py` and `tools/check_web_payload.py` diagnostics.
+
 ## [1.9.5] - 2026-07-06
 
 ### Fixed
